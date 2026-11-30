@@ -108,8 +108,8 @@ def _complete(eds_reportor):
         base_url=eds_reportor.mimi.open_ai_base_url
     )
 
-    retries = 3 # 多尝试几次，还是不行则抛异常
-    for i in range(retries):
+    max_retries = 3 # 多尝试几次，还是不行则抛异常
+    for i in range(max_retries):
         response = client.chat.completions.create(
             model=eds_reportor.mimi.open_ai_model,
             messages=[
@@ -141,8 +141,8 @@ def _complete(eds_reportor):
         else:
             _logger.error('生成的数据不合规')
 
-        if i == retries - 1:
-            raise ValueError(f'尝试了{retries}次，生成的内容还是不合规')
+        if i == max_retries - 1:
+            raise ValueError(f'尝试了{max_retries}次，生成的内容还是不合规')
 
     return result 
 
